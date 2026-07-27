@@ -6,12 +6,13 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
-  <!-- Security Headers -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data:; script-src 'self' https:; style-src 'self' https: 'unsafe-inline'; img-src 'self' https: data:;">
+  <!-- Security Headers - Block external/malicious content -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https:; frame-ancestors 'self'">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=()">
   
   <!-- SEO Meta Tags -->
   <title>Ahmad Samama - Portfolio | Web Developer, Graphic Designer & UI/UX Designer</title>
@@ -45,10 +46,21 @@
   <!-- custom css link -->
   <link rel="stylesheet" href="./assets/css/style.css">
 
-  <!-- google font link -->
+  <!-- google font link with crossorigin -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Inline styling to avoid CSP violations -->
+  <style>
+    .modal-reference a {
+      color: #87CEEB;
+      text-decoration: none;
+    }
+    .modal-reference a:hover {
+      text-decoration: underline;
+    }
+  </style>
 </head>
 
 <body>
@@ -478,7 +490,7 @@
               <h4 class="h3 modal-title" data-modal-title>Asimah Waheed</h4>
 
               <p class="modal-reference">
-                <a href="https://www.linkedin.com/in/ahmad-samama-s-a62846320/" target="_blank" rel="noopener noreferrer" style="color: skyblue;">View on LinkedIn</a>
+                <a href="https://www.linkedin.com/in/ahmad-samama-s-a62846320/" target="_blank" rel="noopener noreferrer">View on LinkedIn</a>
               </p>
 
               <div data-modal-text>
@@ -1026,7 +1038,7 @@
   <script src="./assets/js/script.js"></script>
 
   <!--
-    - ionicon (HTTPS secured version)
+    - ionicon (HTTPS secured version with CSP allowance)
   -->
   <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
   <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
